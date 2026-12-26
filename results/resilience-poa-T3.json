@@ -1,0 +1,150 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:12:17.188Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "poa",
+    "cliquePeriod": 5,
+    "signers": 3
+  },
+  "id": "T3",
+  "title": "Déconnexion temporaire du Vérificateur (processus actif)",
+  "commands": [
+    "admin.removePeer(enode) sur les deux extrémités",
+    "admin.addPeer(enode)"
+  ],
+  "events": [
+    {
+      "t": 0.3,
+      "msg": "État initial : universite #184 0xd23838b8…62850a (pairs 2, attente 0) | ministere #184 0xd23838b8…62850a (pairs 2, attente 0) | verificateur #184 0xd23838b8…62850a (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 184,
+          "hash": "0xd23838b80601442ae44e5b2383e4f8e81e26ab889199a96d865e4711d862850a",
+          "td": "346",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 184,
+          "hash": "0xd23838b80601442ae44e5b2383e4f8e81e26ab889199a96d865e4711d862850a",
+          "td": "346",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 184,
+          "hash": "0xd23838b80601442ae44e5b2383e4f8e81e26ab889199a96d865e4711d862850a",
+          "td": "346",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 4.9,
+      "msg": "Vérificateur isolé"
+    },
+    {
+      "t": 24.6,
+      "msg": "Pendant la déconnexion : universite #189 0xfa528ea4…274d1a (pairs 1, attente 0) | ministere #189 0xfa528ea4…274d1a (pairs 1, attente 0) | verificateur #185 0xe50a8c4a…07156b (pairs 0, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 185,
+          "hash": "0xe50a8c4af9e957ff3006714cd063c53893514d160f39a6e211a7c4544f07156b",
+          "td": "347",
+          "peers": 0,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 24.6,
+      "msg": "Diplôme émis pendant la coupure, lu sur le Vérificateur isolé : Inconnu (réponse périmée)"
+    },
+    {
+      "t": 24.9,
+      "msg": "Reconnexion : têtes identiques après 0.3 s"
+    },
+    {
+      "t": 24.9,
+      "msg": "Même diplôme après reconnexion : Valide"
+    },
+    {
+      "t": 24.9,
+      "msg": "État final : universite #189 0xfa528ea4…274d1a (pairs 2, attente 0) | ministere #189 0xfa528ea4…274d1a (pairs 2, attente 0) | verificateur #189 0xfa528ea4…274d1a (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "statusIsolated": "Inconnu",
+    "resyncSeconds": 0.272,
+    "statusAfter": "Valide"
+  }
+}

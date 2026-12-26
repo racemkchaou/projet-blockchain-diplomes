@@ -1,0 +1,197 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:15:24.731Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "poa",
+    "cliquePeriod": 5,
+    "signers": 3
+  },
+  "id": "T5",
+  "title": "Arrêt d'un signataire Clique, puis d'un second",
+  "commands": [
+    "Ctrl+C sur geth (ministere)",
+    "Ctrl+C sur geth (verificateur)",
+    "redémarrage puis admin.addPeer"
+  ],
+  "events": [
+    {
+      "t": 0.3,
+      "msg": "État initial : universite #200 0x2be36de9…4dcfca (pairs 2, attente 0) | ministere #200 0x2be36de9…4dcfca (pairs 2, attente 0) | verificateur #200 0x2be36de9…4dcfca (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 40.3,
+      "msg": "Tous les producteurs actifs : 8 bloc(s) en 40 s"
+    },
+    {
+      "t": 41.1,
+      "msg": "Ministère arrêté"
+    },
+    {
+      "t": 81.1,
+      "msg": "Un producteur arrêté : 8 bloc(s) en 40 s"
+    },
+    {
+      "t": 81.3,
+      "msg": "Un producteur arrêté : universite #216 0x1340c559…05c3e9 (pairs 1, attente 0) | ministere ARRÊTÉ | verificateur #216 0x1340c559…05c3e9 (pairs 1, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 216,
+          "hash": "0x1340c559f8e5ff89434d38a610b8e4a56b3ff781e30a1558fb865c44e505c3e9",
+          "td": "393",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": false
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 216,
+          "hash": "0x1340c559f8e5ff89434d38a610b8e4a56b3ff781e30a1558fb865c44e505c3e9",
+          "td": "393",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 81.9,
+      "msg": "Vérificateur arrêté : 1 signataire sur 3"
+    },
+    {
+      "t": 122,
+      "msg": "Deux signataires arrêtés : 0 bloc(s) en 40 s"
+    },
+    {
+      "t": 122.2,
+      "msg": "Deux signataires arrêtés : universite #216 0x1340c559…05c3e9 (pairs 0, attente 1) | ministere ARRÊTÉ | verificateur ARRÊTÉ",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 216,
+          "hash": "0x1340c559f8e5ff89434d38a610b8e4a56b3ff781e30a1558fb865c44e505c3e9",
+          "td": "393",
+          "peers": 0,
+          "pending": 1,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": false
+        },
+        {
+          "node": "verificateur",
+          "up": false
+        }
+      ]
+    },
+    {
+      "t": 122.2,
+      "msg": "Transaction soumise : toujours en attente"
+    },
+    {
+      "t": 128.4,
+      "msg": "Signataires redémarrés : transaction incluse au bloc #218"
+    },
+    {
+      "t": 133.5,
+      "msg": "Reprise : têtes identiques après 5.1 s"
+    },
+    {
+      "t": 133.5,
+      "msg": "État final : universite #219 0xdabc80ef…8cbf29 (pairs 2, attente 0) | ministere #219 0xdabc80ef…8cbf29 (pairs 2, attente 0) | verificateur #219 0xdabc80ef…8cbf29 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 219,
+          "hash": "0xdabc80ef590011aa463c8772ffd62413a7d2ccf142eb6f952bac5e5f538cbf29",
+          "td": "397",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 219,
+          "hash": "0xdabc80ef590011aa463c8772ffd62413a7d2ccf142eb6f952bac5e5f538cbf29",
+          "td": "397",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 219,
+          "hash": "0xdabc80ef590011aa463c8772ffd62413a7d2ccf142eb6f952bac5e5f538cbf29",
+          "td": "397",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "all": {
+      "blocks": 8,
+      "seconds": 40
+    },
+    "oneStopped": {
+      "blocks": 8,
+      "seconds": 40
+    },
+    "twoStopped": {
+      "blocks": 0,
+      "seconds": 40
+    },
+    "txPending": true,
+    "txRecovered": true,
+    "resyncSeconds": 5.08
+  }
+}

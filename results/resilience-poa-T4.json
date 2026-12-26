@@ -1,0 +1,257 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:13:11.263Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "poa",
+    "cliquePeriod": 5,
+    "signers": 3
+  },
+  "id": "T4",
+  "title": "Partition {Université} | {Ministère, Vérificateur}, puis reconnexion",
+  "commands": [
+    "admin.removePeer entre U et M, U et V",
+    "émission de H1 côté U et H2 côté M avec le même nonce",
+    "admin.addPeer"
+  ],
+  "events": [
+    {
+      "t": 0.3,
+      "msg": "État initial : universite #189 0xfa528ea4…274d1a (pairs 2, attente 0) | ministere #189 0xfa528ea4…274d1a (pairs 2, attente 0) | verificateur #189 0xfa528ea4…274d1a (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 5.4,
+      "msg": "Partition établie"
+    },
+    {
+      "t": 5.6,
+      "msg": "Transactions concurrentes (même compte, même nonce) : H1 côté Université, H2 côté Ministère"
+    },
+    {
+      "t": 50.6,
+      "msg": "Partition après 45 s : universite #189 0xfa528ea4…274d1a (pairs 0, attente 1) | ministere #199 0x8c29f226…0105f5 (pairs 1, attente 0) | verificateur #199 0x8c29f226…0105f5 (pairs 1, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 189,
+          "hash": "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a",
+          "td": "353",
+          "peers": 0,
+          "pending": 1,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 199,
+          "hash": "0x8c29f226d078cad5ab0015f2dbf7ee5889924b7debcfd3ae8876fd3e910105f5",
+          "td": "365",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 199,
+          "hash": "0x8c29f226d078cad5ab0015f2dbf7ee5889924b7debcfd3ae8876fd3e910105f5",
+          "td": "365",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 50.6,
+      "msg": "H1 : non incluse côté U ; H2 : minée côté M, bloc #191"
+    },
+    {
+      "t": 50.6,
+      "msg": "Lecture U : H1 Inconnu, H2 Inconnu ; lecture V : H1 Inconnu, H2 Valide"
+    },
+    {
+      "t": 50.7,
+      "msg": "Reconnexion ; difficulté totale U 353, M 365"
+    },
+    {
+      "t": 50.9,
+      "msg": "Convergence : têtes identiques après 0.3 s"
+    },
+    {
+      "t": 54,
+      "msg": "Université : 0 bloc(s) abandonné(s)"
+    },
+    {
+      "t": 54,
+      "msg": "Ministère : 0 bloc(s) abandonné(s)"
+    },
+    {
+      "t": 54.1,
+      "msg": "Après convergence : H1 Inconnu, H2 Valide"
+    },
+    {
+      "t": 54.1,
+      "msg": "État final : universite #200 0x2be36de9…4dcfca (pairs 2, attente 0) | ministere #200 0x2be36de9…4dcfca (pairs 2, attente 0) | verificateur #200 0x2be36de9…4dcfca (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 200,
+          "hash": "0x2be36de9deae5957fb0bdbaadf5ea7bf715d30231c0dbfaf1f62e4ebe34dcfca",
+          "td": "367",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "minedIsolated": {
+      "H1": null,
+      "H2": 191
+    },
+    "verifierDuring": {
+      "H1": "Inconnu",
+      "H2": "Valide"
+    },
+    "universityDuring": {
+      "H1": "Inconnu",
+      "H2": "Inconnu"
+    },
+    "resyncSeconds": 0.282,
+    "reorg": {
+      "universite": {
+        "droppedBlocks": 0,
+        "blocks": []
+      },
+      "ministere": {
+        "droppedBlocks": 0,
+        "blocks": []
+      }
+    },
+    "final": {
+      "H1": "Inconnu",
+      "H2": "Valide"
+    },
+    "chains": {
+      "universite": [
+        [
+          188,
+          "0xf38b5e68ed2cb3e594bbc3a8b7575ae731dc4994d20c7310457a8a61cd86ba2b"
+        ],
+        [
+          189,
+          "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a"
+        ]
+      ],
+      "ministere": [
+        [
+          188,
+          "0xf38b5e68ed2cb3e594bbc3a8b7575ae731dc4994d20c7310457a8a61cd86ba2b"
+        ],
+        [
+          189,
+          "0xfa528ea4b867b01833a830311fb769a2ea7e44192492c72598dddbfdcf274d1a"
+        ],
+        [
+          190,
+          "0xf1df5a04fc83797518f63ce0103ab4b6804acb92eab96cd34a1f14886f091529"
+        ],
+        [
+          191,
+          "0x14e49be0e08b66e8bf33568ad36c09ef10e86b0f9ade925c525cea907bac1283"
+        ],
+        [
+          192,
+          "0xf6bd4400e613c058f67ec68206f88a415643d617b8cfe8a7f1530479cdbe33f4"
+        ],
+        [
+          193,
+          "0xc5e86a3759aad5e8064f82ee174bbef7ff2769969e48e7a605ef00e7395575c0"
+        ],
+        [
+          194,
+          "0x5d0c9d6842f4823d0b6b4de4ea9653603e161d5ea7ddfd7d72b74636e3a283ef"
+        ],
+        [
+          195,
+          "0xd26e2035af31e57f1eb1161d0698e09acbaab65b3cd440c5bd1ad4d976c60182"
+        ],
+        [
+          196,
+          "0x84981cb48b102815cbfb846729b138ff2a04843e72bde69810e1cdd23265da54"
+        ],
+        [
+          197,
+          "0x5707ea067e4213db517cb2e47b556d2d62100510ca86c6325ed1f69bb67b75c0"
+        ],
+        [
+          198,
+          "0x15d54c776d423d2c7e1803ad665773087c9fcf2ef83758e66170488af7aa481a"
+        ],
+        [
+          199,
+          "0x8c29f226d078cad5ab0015f2dbf7ee5889924b7debcfd3ae8876fd3e910105f5"
+        ]
+      ]
+    }
+  }
+}

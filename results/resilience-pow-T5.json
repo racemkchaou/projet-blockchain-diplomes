@@ -1,0 +1,151 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:07:18.175Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "pow",
+    "genesisDifficulty": 600000,
+    "minerThreadsPerMiner": 1,
+    "miners": 2
+  },
+  "id": "T5",
+  "title": "Arrêt d'un mineur sur deux",
+  "commands": [
+    "Ctrl+C sur geth (ministere)",
+    "redémarrage puis admin.addPeer"
+  ],
+  "events": [
+    {
+      "t": 0.4,
+      "msg": "État initial : universite #135 0x0bd837ed…82ae1c (pairs 2, attente 0) | ministere #135 0x0bd837ed…82ae1c (pairs 2, attente 0) | verificateur #135 0x0bd837ed…82ae1c (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 135,
+          "hash": "0x0bd837edebb14cec489009a70667baa130b0d6b6b632cad980e1211b5782ae1c",
+          "td": "79158642",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 135,
+          "hash": "0x0bd837edebb14cec489009a70667baa130b0d6b6b632cad980e1211b5782ae1c",
+          "td": "79158642",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 135,
+          "hash": "0x0bd837edebb14cec489009a70667baa130b0d6b6b632cad980e1211b5782ae1c",
+          "td": "79158642",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 40.4,
+      "msg": "Tous les producteurs actifs : 6 bloc(s) en 40 s"
+    },
+    {
+      "t": 41.8,
+      "msg": "Ministère arrêté"
+    },
+    {
+      "t": 81.8,
+      "msg": "Un producteur arrêté : 4 bloc(s) en 40 s"
+    },
+    {
+      "t": 82.1,
+      "msg": "Un producteur arrêté : universite #145 0x34c0e5bb…856d13 (pairs 1, attente 0) | ministere ARRÊTÉ | verificateur #145 0x34c0e5bb…856d13 (pairs 1, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 145,
+          "hash": "0x34c0e5bbfa9db3c3d28f13f605ffcae647e6a5b0a6f6e14d17f1012403856d13",
+          "td": "85130208",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": false
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 145,
+          "hash": "0x34c0e5bbfa9db3c3d28f13f605ffcae647e6a5b0a6f6e14d17f1012403856d13",
+          "td": "85130208",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 93.3,
+      "msg": "Reprise : têtes identiques après 9.7 s"
+    },
+    {
+      "t": 93.3,
+      "msg": "État final : universite #148 0x588904d6…c51300 (pairs 2, attente 0) | ministere #148 0x588904d6…c51300 (pairs 2, attente 0) | verificateur #148 0x588904d6…c51300 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "all": {
+      "blocks": 6,
+      "seconds": 40
+    },
+    "oneStopped": {
+      "blocks": 4,
+      "seconds": 40
+    },
+    "resyncSeconds": 9.731
+  }
+}

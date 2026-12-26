@@ -1,0 +1,40 @@
+Réseau pow (chainId 4242) - 2026-12-26T11:59:03.302Z
+
+--- Université (http://127.0.0.1:8042)
+> admin.peers
+  Geth/ministere/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 433c6bdfd75fdfe1c179c15071be63f3384f5fb98995898a86b02fb2426c5788
+    127.0.0.1:63565 -> 127.0.0.1:30304  statique=true
+  Geth/verificateur/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 88b20c6b5fd6f470fd9bf977fabb0ac9d68b0b445fb7357272ff202c5651694a
+    127.0.0.1:30303 -> 127.0.0.1:63567  statique=false
+> eth.blockNumber
+  53
+> eth.getBlock(53).hash
+  0x7a5f035474f9a64866ac0089008af40aa3f10dedbe8d56c6c9c2df279fb95e63
+
+--- Ministère (http://127.0.0.1:8043)
+> admin.peers
+  Geth/universite/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 05db73a89a7138ae0e5ba108bcd4042de499d14e55001ccbb24a551f3b954096
+    127.0.0.1:30304 -> 127.0.0.1:63565  statique=false
+  Geth/verificateur/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 88b20c6b5fd6f470fd9bf977fabb0ac9d68b0b445fb7357272ff202c5651694a
+    127.0.0.1:30304 -> 127.0.0.1:63569  statique=false
+> eth.blockNumber
+  53
+> eth.getBlock(53).hash
+  0x7a5f035474f9a64866ac0089008af40aa3f10dedbe8d56c6c9c2df279fb95e63
+
+--- Vérificateur (http://127.0.0.1:8044)
+> admin.peers
+  Geth/universite/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 05db73a89a7138ae0e5ba108bcd4042de499d14e55001ccbb24a551f3b954096
+    127.0.0.1:63567 -> 127.0.0.1:30303  statique=true
+  Geth/ministere/v1.11.6-stable-ea9e62ca/windows-amd64/go1.20.3
+    id 433c6bdfd75fdfe1c179c15071be63f3384f5fb98995898a86b02fb2426c5788
+    127.0.0.1:63569 -> 127.0.0.1:30304  statique=true
+> eth.blockNumber
+  53
+> eth.getBlock(53).hash
+  0x7a5f035474f9a64866ac0089008af40aa3f10dedbe8d56c6c9c2df279fb95e63

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-26T12:26:17.372Z",
+  "network": "poa",
+  "results": [
+    {
+      "scenario": 1,
+      "label": "Diplôme émis par l'Université, vérifié depuis le Vérificateur",
+      "proof": "Valide : Le fichier est identique au diplôme enregistré et n'est pas révoqué.",
+      "ok": true
+    },
+    {
+      "scenario": 2,
+      "label": "PDF modifié rejeté",
+      "proof": "Inconnu ou invalide : Aucun diplôme enregistré ne correspond à ce fichier. S'il a été émis par lot, ajoutez sa preuve JSON.",
+      "ok": true
+    },
+    {
+      "scenario": 3,
+      "label": "Diplôme révoqué identifié comme révoqué (individuel et par lot)",
+      "proof": "Motif : Erreur administrative",
+      "ok": true
+    },
+    {
+      "scenario": 4,
+      "label": "Compte non autorisé rejeté",
+      "proof": "AccessControlUnauthorizedAccount, reçu status=0 au bloc 334",
+      "ok": true
+    },
+    {
+      "scenario": 5,
+      "label": "Diplôme émis par lot vérifié par sa preuve",
+      "proof": "Valide : Le fichier est identique au diplôme enregistré et n'est pas révoqué.",
+      "ok": true
+    },
+    {
+      "scenario": 6,
+      "label": "Preuve de Merkle modifiée rejetée",
+      "proof": "Inconnu ou invalide : La preuve de Merkle est incorrecte.",
+      "ok": true
+    },
+    {
+      "scenario": 7,
+      "label": "Noeud redémarré resynchronisé",
+      "proof": "diplôme émis pendant l'arrêt lu « Valide » après redémarrage",
+      "ok": true
+    },
+    {
+      "scenario": 8,
+      "label": "Partition puis reconnexion",
+      "proof": "têtes 343/346 divergentes, puis identiques ; branche réorganisée : Université",
+      "ok": true
+    }
+  ]
+}

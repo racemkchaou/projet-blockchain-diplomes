@@ -1,0 +1,296 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:10:41.196Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "poa",
+    "cliquePeriod": 5,
+    "signers": 3
+  },
+  "blockRange": [
+    150,
+    170
+  ],
+  "blockTime": {
+    "n": 20,
+    "mean": 5,
+    "sd": 0,
+    "min": 5,
+    "max": 5
+  },
+  "confirmation": {
+    "n": 15,
+    "mean": 3.773,
+    "sd": 1.315,
+    "min": 2.14,
+    "max": 6.028
+  },
+  "cpu": [
+    {
+      "node": "universite",
+      "cpu": {
+        "n": 20,
+        "mean": 0.371,
+        "sd": 0.446,
+        "min": 0,
+        "max": 1.548
+      },
+      "samples": [
+        0,
+        0.3,
+        1.25,
+        0.3,
+        0.63,
+        0.3,
+        0,
+        0.32,
+        0.61,
+        0,
+        0.63,
+        0.91,
+        0,
+        0,
+        1.55,
+        0.32,
+        0,
+        0.32,
+        0,
+        0
+      ],
+      "rssMB": 44
+    },
+    {
+      "node": "ministere",
+      "cpu": {
+        "n": 20,
+        "mean": 0.247,
+        "sd": 0.312,
+        "min": 0,
+        "max": 1.244
+      },
+      "samples": [
+        0,
+        0.3,
+        0.32,
+        0,
+        0.61,
+        1.24,
+        0,
+        0.32,
+        0.3,
+        0.32,
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0,
+        0.32,
+        0.62,
+        0,
+        0.32
+      ],
+      "rssMB": 30
+    },
+    {
+      "node": "verificateur",
+      "cpu": {
+        "n": 20,
+        "mean": 1.716,
+        "sd": 0.94,
+        "min": 0.297,
+        "max": 3.114
+      },
+      "samples": [
+        0.6,
+        1.25,
+        2.78,
+        2.18,
+        1.84,
+        2.47,
+        0.93,
+        3.08,
+        3.11,
+        0.93,
+        0.61,
+        2.47,
+        0.61,
+        3.09,
+        1.87,
+        0.93,
+        2.48,
+        1.25,
+        1.54,
+        0.3
+      ],
+      "rssMB": 47
+    }
+  ],
+  "producers": {
+    "verificateur": 7,
+    "universite": 7,
+    "ministere": 7
+  },
+  "uncles": 0,
+  "difficulty": {
+    "first": 2,
+    "last": 2,
+    "distribution": {
+      "2": 21
+    }
+  },
+  "raw": {
+    "intervals": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "delays": [
+      2.855,
+      3.925,
+      4.453,
+      4.678,
+      2.14,
+      4.165,
+      2.678,
+      3.073,
+      2.165,
+      2.866,
+      6.028,
+      5.879,
+      2.607,
+      5.564,
+      3.515
+    ],
+    "txs": [
+      {
+        "hash": "0x59ac51cf2983cb4eac4a4a23f3742d469abcf7ce6f821afbbb6a3bbe5e2849d8",
+        "block": 151,
+        "delay": 2.8545318000000006
+      },
+      {
+        "hash": "0x0d2d40c326e5c8078db6dc7ae95835efb09977c18d6ee99cc3f80ef4b01aa354",
+        "block": 152,
+        "delay": 3.9250141999999997
+      },
+      {
+        "hash": "0x994a1331c9bb7c7cc72e44e4375c818548c985b57e6ed9f4b6a0a225a4ed6393",
+        "block": 153,
+        "delay": 4.453324499999999
+      },
+      {
+        "hash": "0x7e5cc625a52a516faeea3e0ce2cc68ede8609e5cc7055afd2f669f87fcabeafa",
+        "block": 154,
+        "delay": 4.677850999999999
+      },
+      {
+        "hash": "0x26e8a363f74f1baad57d6d5d1e96a396cb77a9b6d62b08bda6bc7c5714d3014e",
+        "block": 155,
+        "delay": 2.1397296999999997
+      },
+      {
+        "hash": "0xd0197a168d99de5f3fc23a7c15bc5e6ff4595e894b17ce9a055ac9ee10634ecb",
+        "block": 156,
+        "delay": 4.164651799999996
+      },
+      {
+        "hash": "0x20765d3367dde40eb50eb5622269b3b462772c520377157abcb1395050a5ea99",
+        "block": 157,
+        "delay": 2.678067200000005
+      },
+      {
+        "hash": "0x3ea1f56bbb156ca30f9d10418cdc0d8a969b9a86ed5fb899324cefd74a7176bd",
+        "block": 158,
+        "delay": 3.073018100000001
+      },
+      {
+        "hash": "0xedd713cf1d0d982dc5d145d95d2a6b3ca99e5a7867fae2e114c4ab97b1a39e1d",
+        "block": 159,
+        "delay": 2.1653646000000006
+      },
+      {
+        "hash": "0x3901987f427f432e036e6a77dc664ebce0facc7c5144436294ed697ee631bcc3",
+        "block": 160,
+        "delay": 2.865825299999997
+      },
+      {
+        "hash": "0x8323aee0c9f17b5d70f3d8869232a7f46aa274968a7c8f5acb744b2d3ec3690e",
+        "block": 162,
+        "delay": 6.028463500000005
+      },
+      {
+        "hash": "0x252155d8b3c3780741cf2c297210844353063f8300d0174a54da38bf86b90fcc",
+        "block": 164,
+        "delay": 5.8787155000000055
+      },
+      {
+        "hash": "0x4d0eff8a7eec3a4bb1fc2c0c7075c29848d8a0f3a360e9e93a04c3aa86d0d13c",
+        "block": 165,
+        "delay": 2.6069523000000046
+      },
+      {
+        "hash": "0xe4dd05074208190c7bb330c7ba5274f2ed15d98ec6ec6fadbf9f686871a3a223",
+        "block": 167,
+        "delay": 5.564328200000004
+      },
+      {
+        "hash": "0x30127658fc4fd72df38458a22ba4aac19aa6c2b1f231ba28515584a04e9c5a83",
+        "block": 168,
+        "delay": 3.5148222999999996
+      }
+    ],
+    "arrivalIntervals": 20
+  },
+  "heads": [
+    {
+      "node": "universite",
+      "up": true,
+      "number": 170,
+      "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+      "td": "328",
+      "peers": 2,
+      "pending": 0,
+      "queued": 0
+    },
+    {
+      "node": "ministere",
+      "up": true,
+      "number": 170,
+      "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+      "td": "328",
+      "peers": 2,
+      "pending": 0,
+      "queued": 0
+    },
+    {
+      "node": "verificateur",
+      "up": true,
+      "number": 170,
+      "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+      "td": "328",
+      "peers": 2,
+      "pending": 0,
+      "queued": 0
+    }
+  ]
+}

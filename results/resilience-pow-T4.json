@@ -1,0 +1,271 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:08:27.875Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "pow",
+    "genesisDifficulty": 600000,
+    "minerThreadsPerMiner": 1,
+    "miners": 2
+  },
+  "id": "T4",
+  "title": "Partition {Université} | {Ministère, Vérificateur}, puis reconnexion",
+  "commands": [
+    "admin.removePeer entre U et M, U et V",
+    "émission de H1 côté U et H2 côté M avec le même nonce",
+    "admin.addPeer"
+  ],
+  "events": [
+    {
+      "t": 0.3,
+      "msg": "État initial : universite #148 0x588904d6…c51300 (pairs 2, attente 0) | ministere #148 0x588904d6…c51300 (pairs 2, attente 0) | verificateur #148 0x588904d6…c51300 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 148,
+          "hash": "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300",
+          "td": "86924647",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 5.4,
+      "msg": "Partition établie"
+    },
+    {
+      "t": 5.6,
+      "msg": "Transactions concurrentes (même compte, même nonce) : H1 côté Université, H2 côté Ministère"
+    },
+    {
+      "t": 50.7,
+      "msg": "Partition après 45 s : universite #153 0xa3af7873…44491c (pairs 0, attente 0) | ministere #152 0x2977bb15…0cee90 (pairs 1, attente 0) | verificateur #152 0x2977bb15…0cee90 (pairs 1, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 153,
+          "hash": "0xa3af7873d566207bae62d253d7597d95b8a62527dc076119f88ab2143044491c",
+          "td": "89918881",
+          "peers": 0,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 152,
+          "hash": "0x2977bb150c051ecf1be0e103f0ef0a0f2d2fafdabc4d6cc003d02aa06d0cee90",
+          "td": "89318107",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 152,
+          "hash": "0x2977bb150c051ecf1be0e103f0ef0a0f2d2fafdabc4d6cc003d02aa06d0cee90",
+          "td": "89318107",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 50.8,
+      "msg": "H1 : minée côté U, bloc #149 ; H2 : minée côté M, bloc #149"
+    },
+    {
+      "t": 50.8,
+      "msg": "Lecture U : H1 Valide, H2 Inconnu ; lecture V : H1 Inconnu, H2 Valide"
+    },
+    {
+      "t": 50.8,
+      "msg": "Reconnexion ; difficulté totale U 89918881, M 89318107"
+    },
+    {
+      "t": 51.1,
+      "msg": "Convergence : têtes identiques après 0.4 s"
+    },
+    {
+      "t": 62.8,
+      "msg": "Université : 0 bloc(s) abandonné(s)"
+    },
+    {
+      "t": 62.8,
+      "msg": "Ministère : 4 bloc(s) abandonné(s) (#149 à #152)"
+    },
+    {
+      "t": 62.9,
+      "msg": "Après convergence : H1 Valide, H2 Inconnu"
+    },
+    {
+      "t": 62.9,
+      "msg": "État final : universite #154 0x5fb54fd7…00ff05 (pairs 2, attente 0) | ministere #154 0x5fb54fd7…00ff05 (pairs 2, attente 0) | verificateur #154 0x5fb54fd7…00ff05 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 154,
+          "hash": "0x5fb54fd701034e528eb2f89d6790900e1f6a27a6bce4033346a779c79a00ff05",
+          "td": "90517611",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 154,
+          "hash": "0x5fb54fd701034e528eb2f89d6790900e1f6a27a6bce4033346a779c79a00ff05",
+          "td": "90517611",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 154,
+          "hash": "0x5fb54fd701034e528eb2f89d6790900e1f6a27a6bce4033346a779c79a00ff05",
+          "td": "90517611",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "minedIsolated": {
+      "H1": 149,
+      "H2": 149
+    },
+    "verifierDuring": {
+      "H1": "Inconnu",
+      "H2": "Valide"
+    },
+    "universityDuring": {
+      "H1": "Valide",
+      "H2": "Inconnu"
+    },
+    "resyncSeconds": 0.353,
+    "reorg": {
+      "universite": {
+        "droppedBlocks": 0,
+        "blocks": []
+      },
+      "ministere": {
+        "droppedBlocks": 4,
+        "blocks": [
+          [
+            149,
+            "0xc2b04208d7ad988b8d84590aec2ca3c832911a674c5e0489a35b0e4cc4ff7131"
+          ],
+          [
+            150,
+            "0x34eb8212b1fe34e298394822f8ef1d436432fbad575a1cc05801dd9a7392464c"
+          ],
+          [
+            151,
+            "0xac28637cd5b727e68269746cc1fe791c7574336085e7e52d6b83ff682f020adf"
+          ],
+          [
+            152,
+            "0x2977bb150c051ecf1be0e103f0ef0a0f2d2fafdabc4d6cc003d02aa06d0cee90"
+          ]
+        ]
+      }
+    },
+    "final": {
+      "H1": "Valide",
+      "H2": "Inconnu"
+    },
+    "chains": {
+      "universite": [
+        [
+          147,
+          "0x75494a983df07573f6aacfb40956193c13612ffe727fa063e27c6a5c8aa9efe9"
+        ],
+        [
+          148,
+          "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300"
+        ],
+        [
+          149,
+          "0x3acf463d70f382ae076dfae41a588a8b0cf901713dd20f0d3017bef734da1c9a"
+        ],
+        [
+          150,
+          "0x5258026f64c7a18edc4f0b432d49ec2a74f14141e574624d14c1807c635a52a2"
+        ],
+        [
+          151,
+          "0x69b75b4b61b5ff0b7395aa0eaf18b035e6647f98d83ef4b24f354514f8db929f"
+        ],
+        [
+          152,
+          "0x936aa4b78798f002c2091b4e3f2df066ff6efdfc82ffdbac5fe0bf2d4e1433e2"
+        ],
+        [
+          153,
+          "0xa3af7873d566207bae62d253d7597d95b8a62527dc076119f88ab2143044491c"
+        ]
+      ],
+      "ministere": [
+        [
+          147,
+          "0x75494a983df07573f6aacfb40956193c13612ffe727fa063e27c6a5c8aa9efe9"
+        ],
+        [
+          148,
+          "0x588904d6236ddd88d212feb7fbfdfb9236241f5aaf3dd10932dc81abb7c51300"
+        ],
+        [
+          149,
+          "0xc2b04208d7ad988b8d84590aec2ca3c832911a674c5e0489a35b0e4cc4ff7131"
+        ],
+        [
+          150,
+          "0x34eb8212b1fe34e298394822f8ef1d436432fbad575a1cc05801dd9a7392464c"
+        ],
+        [
+          151,
+          "0xac28637cd5b727e68269746cc1fe791c7574336085e7e52d6b83ff682f020adf"
+        ],
+        [
+          152,
+          "0x2977bb150c051ecf1be0e103f0ef0a0f2d2fafdabc4d6cc003d02aa06d0cee90"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "certificate-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Intégrité et authenticité des diplômes sur une blockchain Ethereum privée (projet TP Blockchain, INSAT GL5)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/network/setup.mjs",
+    "net:start": "node scripts/network/start.mjs",
+    "net:stop": "node scripts/network/stop.mjs",
+    "net:status": "node scripts/network/status.mjs",
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "node scripts/deploy.mjs",
+    "diplomas": "node scripts/make-diplomas.mjs",
+    "app": "node app/server.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0",
+    "ethers": "6.18.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.2",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "@openzeppelin/merkle-tree": "1.0.8",
+    "chai": "4.5.0",
+    "hardhat": "2.30.0",
+    "hardhat-gas-reporter": "2.3.0",
+    "marked": "18.4.4",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.66.1"
+  }
+}

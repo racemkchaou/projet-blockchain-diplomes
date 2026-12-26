@@ -1,0 +1,151 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:04:57.326Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "pow",
+    "genesisDifficulty": 600000,
+    "minerThreadsPerMiner": 1,
+    "miners": 2
+  },
+  "id": "T3",
+  "title": "Déconnexion temporaire du Vérificateur (processus actif)",
+  "commands": [
+    "admin.removePeer(enode) sur les deux extrémités",
+    "admin.addPeer(enode)"
+  ],
+  "events": [
+    {
+      "t": 0.4,
+      "msg": "État initial : universite #118 0x0b0e1acb…56ca6f (pairs 2, attente 0) | ministere #118 0x0b0e1acb…56ca6f (pairs 2, attente 0) | verificateur #118 0x0b0e1acb…56ca6f (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 118,
+          "hash": "0x0b0e1acb9bdea4ec858a507956ad090e3f9dd5c3a38555f84621209d2056ca6f",
+          "td": "69056955",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 118,
+          "hash": "0x0b0e1acb9bdea4ec858a507956ad090e3f9dd5c3a38555f84621209d2056ca6f",
+          "td": "69056955",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 118,
+          "hash": "0x0b0e1acb9bdea4ec858a507956ad090e3f9dd5c3a38555f84621209d2056ca6f",
+          "td": "69056955",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 0.4,
+      "msg": "Vérificateur isolé"
+    },
+    {
+      "t": 20.2,
+      "msg": "Pendant la déconnexion : universite #123 0xf3b7f360…c409c7 (pairs 1, attente 0) | ministere #123 0xf3b7f360…c409c7 (pairs 1, attente 0) | verificateur #118 0x0b0e1acb…56ca6f (pairs 0, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 123,
+          "hash": "0xf3b7f360667ef3b6ca60c7d9eb30a125fb12fb797b69dc0d0781b26646c409c7",
+          "td": "72021570",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 123,
+          "hash": "0xf3b7f360667ef3b6ca60c7d9eb30a125fb12fb797b69dc0d0781b26646c409c7",
+          "td": "72021570",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 118,
+          "hash": "0x0b0e1acb9bdea4ec858a507956ad090e3f9dd5c3a38555f84621209d2056ca6f",
+          "td": "69056955",
+          "peers": 0,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 20.2,
+      "msg": "Diplôme émis pendant la coupure, lu sur le Vérificateur isolé : Inconnu (réponse périmée)"
+    },
+    {
+      "t": 20.5,
+      "msg": "Reconnexion : têtes identiques après 0.3 s"
+    },
+    {
+      "t": 20.6,
+      "msg": "Même diplôme après reconnexion : Valide"
+    },
+    {
+      "t": 20.6,
+      "msg": "État final : universite #123 0xf3b7f360…c409c7 (pairs 2, attente 0) | ministere #123 0xf3b7f360…c409c7 (pairs 1, attente 0) | verificateur #123 0xf3b7f360…c409c7 (pairs 1, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 123,
+          "hash": "0xf3b7f360667ef3b6ca60c7d9eb30a125fb12fb797b69dc0d0781b26646c409c7",
+          "td": "72021570",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 123,
+          "hash": "0xf3b7f360667ef3b6ca60c7d9eb30a125fb12fb797b69dc0d0781b26646c409c7",
+          "td": "72021570",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 123,
+          "hash": "0xf3b7f360667ef3b6ca60c7d9eb30a125fb12fb797b69dc0d0781b26646c409c7",
+          "td": "72021570",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "statusIsolated": "Inconnu",
+    "resyncSeconds": 0.348,
+    "statusAfter": "Valide"
+  }
+}

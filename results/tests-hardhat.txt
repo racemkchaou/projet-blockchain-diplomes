@@ -1,0 +1,35 @@
+
+
+  CertificateRegistry
+    Rôles
+      ✔ le déployeur est ADMIN, l'Université est ISSUER, sans cumul (192ms)
+      ✔ l'ADMIN peut retirer le rôle d'un émetteur compromis (50ms)
+      ✔ un ISSUER ne peut pas nommer d'autres émetteurs
+    Émission individuelle
+      ✔ [1] émet un diplôme et déclenche CertificateIssued
+      ✔ [2] rejette une double émission
+      ✔ [3] rejette l'émission par un compte non autorisé, y compris l'ADMIN
+      ✔ rejette une empreinte nulle
+    Vérification et révocation
+      ✔ [4] vérifie un diplôme émis, depuis un compte sans rôle
+      ✔ renvoie Unknown pour une empreinte jamais émise
+      ✔ [5] révoque avec motif et déclenche CertificateRevoked
+      ✔ [6] un diplôme révoqué est identifié comme révoqué, motif compris
+      ✔ rejette les révocations illégitimes : tiers, inconnu, doublon, motif vide ou trop long
+    Émission par lot
+      ✔ enregistre le lot et déclenche BatchIssued
+      ✔ rejette un identifiant ou une racine déjà utilisés, et les valeurs vides
+      ✔ [7] accepte la preuve valide de chaque diplôme du lot
+      ✔ [8] rejette une preuve altérée, tronquée, d'un autre diplôme ou d'un autre lot
+      ✔ un noeud interne ne peut pas passer pour un diplôme
+      ✔ révoque un diplôme du lot sans affecter les autres
+      ✔ rejette la révocation d'un lot sans preuve valide ou sans rôle
+    Cohérence application / contrat
+      ✔ même feuille en JavaScript et en Solidity
+      ✔ toutes les tailles de 1 à 17 (arbres déséquilibrés compris) (538ms)
+      ✔ le hachage des paires est celui de la bibliothèque OpenZeppelin
+      ✔ refuse les promotions vides ou avec doublons
+
+
+  23 passing (2s)
+

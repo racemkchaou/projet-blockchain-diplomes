@@ -1,0 +1,150 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:11:17.129Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "poa",
+    "cliquePeriod": 5,
+    "signers": 3
+  },
+  "id": "T1",
+  "title": "Arrêt propre du Vérificateur, puis redémarrage",
+  "commands": [
+    "Ctrl+C sur geth (verificateur)",
+    "geth … (même datadir)",
+    "admin.addPeer(enode U) ; admin.addPeer(enode M)"
+  ],
+  "events": [
+    {
+      "t": 0.5,
+      "msg": "État initial : universite #170 0x104cc23f…481981 (pairs 2, attente 0) | ministere #170 0x104cc23f…481981 (pairs 2, attente 0) | verificateur #170 0x104cc23f…481981 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 170,
+          "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+          "td": "328",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 170,
+          "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+          "td": "328",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 170,
+          "hash": "0x104cc23f3e7e8a9b7bb61ee1782f2a3b3b63e985cbc28ad902177505ee481981",
+          "td": "328",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    },
+    {
+      "t": 2.9,
+      "msg": "Vérificateur arrêté"
+    },
+    {
+      "t": 4.7,
+      "msg": "Diplôme 0xe6a839e8…a83b35 émis pendant l'arrêt, bloc #171"
+    },
+    {
+      "t": 24.7,
+      "msg": "Pendant l'arrêt : universite #175 0x7c55dfc9…90d761 (pairs 1, attente 0) | ministere #175 0x7c55dfc9…90d761 (pairs 1, attente 0) | verificateur ARRÊTÉ",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 175,
+          "hash": "0x7c55dfc94000c010b6023c8cec7e1465e990cb9203ec257ba7f83d137e90d761",
+          "td": "334",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 175,
+          "hash": "0x7c55dfc94000c010b6023c8cec7e1465e990cb9203ec257ba7f83d137e90d761",
+          "td": "334",
+          "peers": 1,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": false
+        }
+      ]
+    },
+    {
+      "t": 25.7,
+      "msg": "Vérificateur redémarré, tête locale #171 (avant arrêt #170)"
+    },
+    {
+      "t": 35.4,
+      "msg": "Resynchronisation : têtes identiques après 9.4 s"
+    },
+    {
+      "t": 35.4,
+      "msg": "Diplôme émis pendant l'arrêt, lu sur le Vérificateur : Valide"
+    },
+    {
+      "t": 35.4,
+      "msg": "État final : universite #177 0x04769440…e48544 (pairs 2, attente 0) | ministere #177 0x04769440…e48544 (pairs 2, attente 0) | verificateur #177 0x04769440…e48544 (pairs 2, attente 0)",
+      "data": [
+        {
+          "node": "universite",
+          "up": true,
+          "number": 177,
+          "hash": "0x047694405238f0090981cce23186e4bd57b275d18d0aa85089a96eeb9be48544",
+          "td": "337",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "ministere",
+          "up": true,
+          "number": 177,
+          "hash": "0x047694405238f0090981cce23186e4bd57b275d18d0aa85089a96eeb9be48544",
+          "td": "337",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        },
+        {
+          "node": "verificateur",
+          "up": true,
+          "number": 177,
+          "hash": "0x047694405238f0090981cce23186e4bd57b275d18d0aa85089a96eeb9be48544",
+          "td": "337",
+          "peers": 2,
+          "pending": 0,
+          "queued": 0
+        }
+      ]
+    }
+  ],
+  "result": {
+    "resyncSeconds": 9.399,
+    "headBefore": 170,
+    "headAfterRestart": 171,
+    "status": "Valide"
+  }
+}

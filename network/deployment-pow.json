@@ -1,0 +1,10 @@
+{
+  "network": "pow",
+  "chainId": 4242,
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "transaction": "0x230df85ca5e4f1ac425fba0b2c8471d337e1c37d8ee39a30f783eea4cd11962b",
+  "block": 12,
+  "gasUsed": 1165135,
+  "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "issuer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+}

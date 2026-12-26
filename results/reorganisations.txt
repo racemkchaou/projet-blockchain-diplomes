@@ -1,0 +1,50 @@
+### poa
+== universite
+INFO [12-26|12:45:32.181] Started P2P networking                   
+INFO [12-26|12:59:14.996] Started P2P networking                   
+INFO [12-26|13:00:01.627] Chain reorg detected                     number=41 hash=461894..55ec0f drop=1 dropfrom=6263e7..9f6fdd add=1 addfrom=ad3027..
+INFO [12-26|13:10:11.011] Chain reorg detected                     number=163 hash=392330..8771f2 drop=1 dropfrom=be1dbf..23bf71 add=1 addfrom=7e18ea.
+INFO [12-26|13:10:26.024] Chain reorg detected                     number=166 hash=5db80f..a036c1 drop=1 dropfrom=d30e9d..14408d add=1 addfrom=6e3864.
+INFO [12-26|13:16:10.112] Chain reorg detected                     number=227 hash=5785af..96f682 drop=1 dropfrom=450354..61d4da add=1 addfrom=2e20fa.
+== ministere
+INFO [12-26|12:45:34.649] Started P2P networking                   
+INFO [12-26|12:46:11.544] Chain reorg detected                     number=0 hash=125621..4fe7f1 drop=1 dropfrom=51c251..5d80f5 add=1 addfrom=dbeaaa..7
+INFO [12-26|12:59:17.496] Started P2P networking                   
+INFO [12-26|12:59:41.029] Chain reorg detected                     number=34 hash=391d37..e24da2 drop=1 dropfrom=152dd9..e37ee3 add=3 addfrom=15a933..
+INFO [12-26|13:15:14.417] Started P2P networking                   
+INFO [12-26|13:15:24.433] Chain reorg detected                     number=208 hash=100cc9..6e6ad0 drop=1 dropfrom=26e4c6..fbbf3e add=3 addfrom=7cd209.
+INFO [12-26|13:16:10.110] Chain reorg detected                     number=227 hash=5785af..96f682 drop=1 dropfrom=450354..61d4da add=1 addfrom=2e20fa.
+== verificateur
+INFO [12-26|12:45:35.837] Started P2P networking                   
+INFO [12-26|12:45:45.862] Chain reorg detected                     number=0 hash=125621..4fe7f1 drop=1 dropfrom=31d5b4..2419a2 add=1 addfrom=dbeaaa..7
+INFO [12-26|12:59:26.457] Started P2P networking                   
+INFO [12-26|13:01:41.565] Started P2P networking                   
+INFO [12-26|13:01:51.585] Chain reorg detected                     number=61 hash=453f8e..73e27e drop=1 dropfrom=2b259f..d36a8b add=1 addfrom=59d349..
+INFO [12-26|13:02:56.265] Chain reorg detected                     number=76 hash=c64dd1..4ab0c2 drop=1 dropfrom=5f558c..c3f872 add=1 addfrom=cb181d..
+INFO [12-26|13:06:12.816] Started P2P networking                   
+INFO [12-26|13:06:22.849] Chain reorg detected                     number=115 hash=136597..21d08e drop=1 dropfrom=dafe4d..a82236 add=1 addfrom=a486a9.
+INFO [12-26|13:10:11.005] Chain reorg detected                     number=163 hash=392330..8771f2 drop=1 dropfrom=be1dbf..23bf71 add=1 addfrom=7e18ea.
+INFO [12-26|13:10:26.022] Chain reorg detected                     number=166 hash=5db80f..a036c1 drop=1 dropfrom=d30e9d..14408d add=1 addfrom=6e3864.
+INFO [12-26|13:11:07.003] Started P2P networking                   
+INFO [12-26|13:11:17.031] Chain reorg detected                     number=170 hash=104cc2..481981 drop=1 dropfrom=6406a4..5cd44f add=3 addfrom=85c397.
+INFO [12-26|13:11:41.745] Started P2P networking                   
+INFO [12-26|13:11:51.763] Chain reorg detected                     number=177 hash=047694..e48544 drop=1 dropfrom=9959ac..9f67a0 add=2 addfrom=738bfd.
+INFO [12-26|13:12:16.899] Chain reorg detected                     number=184 hash=d23838..62850a drop=1 dropfrom=e50a8c..07156b add=2 addfrom=ef09a6.
+INFO [12-26|13:15:13.856] Started P2P networking                   
+INFO [12-26|13:16:09.767] Started P2P networking                   
+### pow
+== universite
+INFO [12-26|12:51:27.019] Started P2P networking                   
+== ministere
+INFO [12-26|12:51:28.254] Started P2P networking                   
+INFO [12-26|13:00:57.458] Chain reorg detected                     number=73 hash=2637c4..c199eb drop=1 dropfrom=6f04fd..59654c add=2 addfrom=bc2dc6..
+INFO [12-26|13:07:07.717] Started P2P networking                   
+INFO [12-26|13:08:15.787] Chain reorg detected                     number=148 hash=588904..c51300 drop=4 dropfrom=2977bb..0cee90 add=4 addfrom=936aa4.
+== verificateur
+INFO [12-26|12:51:31.014] Started P2P networking                   
+INFO [12-26|13:00:43.614] Started P2P networking                   
+INFO [12-26|13:00:57.175] Chain reorg detected                     number=73 hash=2637c4..c199eb drop=1 dropfrom=6f04fd..59654c add=2 addfrom=bc2dc6..
+INFO [12-26|13:01:27.716] Started P2P networking                   
+INFO [12-26|13:03:41.156] Started P2P networking                   
+INFO [12-26|13:04:26.412] Started P2P networking                   
+INFO [12-26|13:08:15.790] Chain reorg detected                     number=148 hash=588904..c51300 drop=4 dropfrom=2977bb..0cee90 add=4 addfrom=936aa4.

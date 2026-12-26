@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Vérifier un diplôme</title>
+<link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"ethers":"/ethers.js"}}</script><script type="module" src="/verify.js"></script></head><body>
+<header><h1>Vérifier un diplôme</h1><p id="net">Vérificateur</p></header>
+<main>
+<section><form id="form"><label for="pdf">Diplôme PDF</label><input id="pdf" type="file" accept="application/pdf" required>
+<label for="proof">Preuve JSON (si le diplôme a été émis par lot)</label><input id="proof" type="file" accept=".json">
+<button>Vérifier</button></form><p>Le fichier reste sur votre ordinateur : seule son empreinte est comparée au registre. Aucun compte ni frais.</p></section>
+<section id="result" class="result" role="status" hidden><h2 id="status"></h2><p id="why"></p><dl id="details"></dl></section>
+</main></body></html>

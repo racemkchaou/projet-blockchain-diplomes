@@ -1,0 +1,87 @@
+{
+  "conditions": {
+    "date": "2026-12-26T12:00:28.769Z",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalCores": 12,
+    "ramGB": 7.7,
+    "os": "Windows_NT 10.0.19045",
+    "geth": "1.11.6",
+    "network": "pow",
+    "genesisDifficulty": 600000,
+    "minerThreadsPerMiner": 1,
+    "miners": 2
+  },
+  "deployment": 1165135,
+  "rows": [
+    {
+      "n": 1,
+      "individualTotal": 50675,
+      "perCertificate": {
+        "n": 1,
+        "mean": 50675,
+        "sd": 0,
+        "min": 50675,
+        "max": 50675
+      },
+      "individualBlocks": 1,
+      "individualSeconds": 2.03,
+      "batchTotal": 94206,
+      "batchPerCertificate": 94206,
+      "batchSeconds": 18.748,
+      "proofLength": 0
+    },
+    {
+      "n": 10,
+      "individualTotal": 506738,
+      "perCertificate": {
+        "n": 10,
+        "mean": 50673.8,
+        "sd": 3.795,
+        "min": 50663,
+        "max": 50675
+      },
+      "individualBlocks": 1,
+      "individualSeconds": 7.403,
+      "batchTotal": 94218,
+      "batchPerCertificate": 9421.8,
+      "batchSeconds": 3.742,
+      "proofLength": 4
+    },
+    {
+      "n": 50,
+      "individualTotal": 2533738,
+      "perCertificate": {
+        "n": 50,
+        "mean": 50674.76,
+        "sd": 1.697,
+        "min": 50663,
+        "max": 50675
+      },
+      "individualBlocks": 1,
+      "individualSeconds": 7.557,
+      "batchTotal": 94218,
+      "batchPerCertificate": 1884.36,
+      "batchSeconds": 3.445,
+      "proofLength": 6
+    },
+    {
+      "n": 100,
+      "individualTotal": 5067260,
+      "perCertificate": {
+        "n": 100,
+        "mean": 50672.6,
+        "sd": 4.824,
+        "min": 50663,
+        "max": 50675
+      },
+      "individualBlocks": 1,
+      "individualSeconds": 7.937,
+      "batchTotal": 94230,
+      "batchPerCertificate": 942.3,
+      "batchSeconds": 2.388,
+      "proofLength": 7
+    }
+  ],
+  "revokeSingle": 75702,
+  "revokeBatch100": 82380
+}

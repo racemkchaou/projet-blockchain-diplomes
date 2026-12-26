@@ -1,0 +1,24 @@
+:root { --ink:#17212b; --soft:#566473; --line:#d5dce3; --bg:#f4f6f8; --card:#fff; --accent:#0f5a7a; --ok:#176b3a; --ko:#a3251f; --warn:#8a5200; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+header { background:var(--card); border-bottom:1px solid var(--line); padding:18px 24px; }
+header h1 { margin:0; font-size:22px; } header p { margin:2px 0 0; color:var(--soft); }
+main { max-width:960px; margin:24px auto; padding:0 24px; display:grid; gap:20px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; }
+h2 { font-size:18px; margin:0 0 12px; }
+label { display:block; margin:12px 0 4px; font-weight:600; }
+input { font:inherit; width:100%; padding:9px 10px; border:1px solid #9aa7b4; border-radius:6px; background:#fff; }
+button { font:inherit; font-weight:600; margin-top:14px; padding:9px 18px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid #6bb4d6; outline-offset:2px; }
+code, .mono { font-family:Consolas,monospace; font-size:13px; overflow-wrap:anywhere; }
+.msg { margin-top:14px; white-space:pre-wrap; overflow-wrap:anywhere; } .msg.err { color:var(--ko); } .msg.ok { color:var(--ok); }
+.result { border-left:6px solid var(--soft); } .result h2 { font-size:26px; }
+.result.Valide { border-color:var(--ok); } .result.Valide h2 { color:var(--ok); }
+.result.Révoqué { border-color:var(--warn); } .result.Révoqué h2 { color:var(--warn); }
+.result.Inconnu { border-color:var(--ko); } .result.Inconnu h2 { color:var(--ko); }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; margin:0; } dt { color:var(--soft); } dd { margin:0; overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--soft); font-weight:600; }
+.off { color:var(--ko); font-weight:600; }
+[hidden] { display:none !important; }
+#work { display:contents; }

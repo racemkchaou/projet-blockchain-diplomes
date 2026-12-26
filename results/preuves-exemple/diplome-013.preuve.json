@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "batchId": "0x494e5341542d474c2d6d793465337a3431000000000000000000000000000000",
+  "batchLabel": "INSAT-GL-my4e3z41",
+  "sha256": "0xcd0e0c7a77ba989594759aeb25ce6662d48cc4b3051e610f86e7dd8df9cbfab3",
+  "proof": [
+    "0xc94d76ffe994dc73cb00807ffb614acc0e037fab3e078bc209cf01e6962dce81",
+    "0xbf4c4f0ed9b3da0400978d2d3648f4405bad50aaae56ba88464b8af3d60e0c62",
+    "0xc3fba9488f2e129dc75b2d3d5c024843d34a0066036370c0a8fd3775deaf97d6"
+  ],
+  "merkleRoot": "0x01d3861de2c2da7eb4096ba202549551e83ad2658a296e5a5b115a29916c42e7",
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chainId": 4243,
+  "convention": "feuille=keccak256(keccak256(sha256)) ; noeud=keccak256(min||max)"
+}

@@ -16,7 +16,12 @@
     "test": "hardhat test",
     "deploy": "node scripts/deploy.mjs",
     "diplomas": "node scripts/make-diplomas.mjs",
-    "app": "node app/server.mjs"
+    "app": "node app/server.mjs",
+    "demo": "node scripts/demo.mjs",
+    "exp:consensus": "node scripts/experiments/consensus.mjs",
+    "exp:gas": "node scripts/experiments/gas.mjs",
+    "exp:resilience": "node scripts/experiments/resilience.mjs",
+    "report": "node scripts/report/build.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.1.0",

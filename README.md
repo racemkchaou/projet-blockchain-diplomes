@@ -76,6 +76,10 @@ node scripts/experiments/resilience.mjs poa   # T1 à T5 ; « … poa T4 » pour
 node scripts/report/build.mjs                 # graphiques et rapport PDF
 ```
 
+Raccourcis équivalents : `npm run demo poa`, `npm run exp:consensus poa`, `npm run exp:gas poa`, `npm run exp:resilience poa`, `npm run report`.
+
+Le rapport demande aussi Python avec matplotlib.
+
 ## Organisation du dépôt
 
 ```

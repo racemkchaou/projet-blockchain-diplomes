@@ -22,6 +22,8 @@ npm run compile
 npm test
 ```
 
+Ces trois commandes ne demandent pas Geth. GitHub les exécute aussi à chaque envoi (`.github/workflows/tests.yml`, onglet Actions).
+
 ## Lancer un réseau
 
 ```sh

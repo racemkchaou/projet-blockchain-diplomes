@@ -1,7 +1,7 @@
 // Trois services locaux distincts, un par acteur :
 //   3001 Délivrance (Université) - signe les transactions, protégé par mot de passe
 //   3002 Vérification (recruteur) - fichiers statiques uniquement ; le navigateur interroge
-//        directement le noeud Vérificateur par eth_call
+//        directement le noeud Vérificateur par eth_call, et le noeud Ministère comme témoin
 //   3003 Supervision - lecture seule de l'état des trois noeuds et du journal du registre
 // Usage : node app/server.mjs <pow|poa>
 import http from "node:http";
@@ -50,7 +50,7 @@ function serve(port, home, routes) {
       if (req.method !== "GET" || !fs.existsSync(file) || !fs.statSync(file).isFile()) throw new Refus(404, "Introuvable");
       res.writeHead(200, {
         "Content-Type": `${TYPES[path.extname(file)] || "application/octet-stream"}; charset=utf-8`, "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": `default-src 'self'; script-src 'self' 'sha256-${importMapHash}'; connect-src 'self' ${net.nodes[2].rpc}; frame-ancestors 'none'`,
+        "Content-Security-Policy": `default-src 'self'; script-src 'self' 'sha256-${importMapHash}'; connect-src 'self' ${net.nodes[2].rpc} ${net.nodes[1].rpc}; frame-ancestors 'none'`,
       });
       res.end(fs.readFileSync(file));
     } catch (e) {
@@ -65,7 +65,7 @@ import { createHash } from "node:crypto";
 const importMap = /<script type="importmap">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(PUBLIC, "verify.html"), "utf8"))[1];
 const importMapHash = createHash("sha256").update(importMap).digest("base64");
 
-const config = async () => ({ network: net.id, chainId: net.chainId, address: info.address, rpc: net.nodes[2].rpc, abi: artifact().abi });
+const config = async () => ({ network: net.id, chainId: net.chainId, address: info.address, rpc: net.nodes[2].rpc, witness: net.nodes[1].rpc, abi: artifact().abi });
 
 // ------------------------------------------------------------------ Délivrance
 let session = null; // { token, reg, lock }

@@ -16,6 +16,7 @@ code, .mono { font-family:Consolas,monospace; font-size:13px; overflow-wrap:anyw
 .result { border-left:6px solid var(--soft); } .result h2 { font-size:26px; }
 .result.Valide { border-color:var(--ok); } .result.Valide h2 { color:var(--ok); }
 .result.Révoqué { border-color:var(--warn); } .result.Révoqué h2 { color:var(--warn); }
+.result.Divergence { border-color:var(--ko); } .result.Divergence h2 { color:var(--ko); }
 .result.Inconnu { border-color:var(--ko); } .result.Inconnu h2 { color:var(--ko); }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; margin:0; } dt { color:var(--soft); } dd { margin:0; overflow-wrap:anywhere; }
 table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--soft); font-weight:600; }

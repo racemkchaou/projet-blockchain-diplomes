@@ -56,7 +56,7 @@ npm run app poa
 ```
 
 - <http://localhost:3001> : délivrance (Université). Mot de passe de démonstration : `demo-insat-gl5`
-- <http://localhost:3002> : vérification (recruteur), par `eth_call` direct vers le noeud Vérificateur
+- <http://localhost:3002> : vérification (recruteur), par `eth_call` direct vers le noeud Vérificateur. Le noeud Ministère sert de témoin : si les réponses diffèrent, la page affiche « Réponses divergentes » ; s'il est arrêté, la vérification reste possible
 - <http://localhost:3003> : supervision des trois noeuds et journal du registre (émissions, révocations, rôles)
 
 Les 8 scénarios de validation, exécutés et vérifiés dans le navigateur :

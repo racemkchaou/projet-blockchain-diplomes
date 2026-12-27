@@ -65,6 +65,18 @@ Les 8 scénarios de validation, exécutés et vérifiés dans le navigateur :
 node scripts/demo.mjs poa             # ajoutez --video pour enregistrer .data/demo.webm
 ```
 
+### Preuves perdues
+
+Les preuves d'un lot se reconstruisent à partir des PDF d'origine. L'outil recalcule l'arbre, le compare à la racine inscrite dans le contrat et n'écrit rien si elle diffère :
+
+```sh
+node scripts/proofs.mjs rebuild poa INSAT-GL-2026 chemin/des/pdf     # écrit dans chemin/des/pdf/preuves
+node scripts/proofs.mjs check diplome-002.pdf diplome-002.preuve.json   # contrôle de Merkle seul, sans noeud
+```
+
+- `--racine 0x…` : racine déjà connue (affichée à l'émission), pour travailler sans noeud
+- `--ordre liste.txt` : ordre d'émission, un nom de fichier par ligne. L'application trie désormais les PDF par nom ; cette option ne sert qu'aux lots plus anciens ou aux fichiers renommés
+
 ## Expérimentations
 
 Réseau démarré et contrat déployé. Les résultats sont écrits dans `results/`.
@@ -84,8 +96,9 @@ Le rapport demande aussi Python avec matplotlib.
 
 ```
 contracts/            CertificateRegistry.sol
-test/                 tests Hardhat (les huit cas demandés sont numérotés [1] à [8])
+test/                 tests Hardhat (les huit cas demandés sont numérotés [1] à [8] dans CertificateRegistry.test.mjs)
 lib/merkle.mjs        arbre et preuves de Merkle, partagés par le serveur et le navigateur
+lib/proofs.mjs        fichiers de preuve JSON : création, reconstruction, contrôle
 network/              genesis et adresses déployées
 scripts/network/      configuration, démarrage, arrêt, état des noeuds
 scripts/experiments/  mesures
@@ -107,6 +120,6 @@ Les comptes viennent de la phrase publique `test test … junk`, pour que le gen
 Limites à connaître :
 
 - **Rôles.** Au déploiement, aucun compte ne cumule ADMIN et ISSUER. Le contrat n'interdit pas pour autant à l'ADMIN de s'attribuer ensuite le rôle ISSUER avec `grantRole` ; l'opération laisse une trace publique (événement `RoleGranted`).
-- **Preuves de lot.** Le service ne conserve pas les fichiers JSON. Téléchargez-les dès l'émission et gardez les PDF dans le même ordre : l'arbre, donc les preuves, peut être recalculé à partir d'eux avec `lib/merkle.mjs`.
+- **Preuves de lot.** Le service ne conserve pas les fichiers JSON. Téléchargez-les dès l'émission et gardez les PDF sous leur nom d'origine : `scripts/proofs.mjs` peut alors les reconstruire (voir « Preuves perdues »). Sans les PDF, elles sont définitivement perdues.
 
 Différences volontaires avec le TP 2 : `admin` et `personal` ne sont pas exposés en HTTP, et `static-nodes.json` est remplacé par `admin.addPeer`, car Geth 1.11 ignore ce fichier.

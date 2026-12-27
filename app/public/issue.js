@@ -34,7 +34,9 @@ form("single", "Enregistrement en cours, en attente de confirmations…", async 
 });
 form("batch", "Construction de l'arbre et enregistrement de la racine…", async () => {
   $("proofs").replaceChildren();
-  const files = [...$("f2").files], hashes = [];
+  // Tri par nom : l'ordre du sélecteur de fichiers varie, or il détermine la racine.
+  // Avec les mêmes PDF, scripts/proofs.mjs peut ainsi reconstruire des preuves perdues.
+  const files = [...$("f2").files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)), hashes = [];
   for (const f of files) hashes.push(await hashPdf(f));
   const r = await post("/api/batch", { label: $("bid").value, hashes });
   const table = document.createElement("table");

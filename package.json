@@ -16,6 +16,7 @@
     "test": "hardhat test",
     "deploy": "node scripts/deploy.mjs",
     "diplomas": "node scripts/make-diplomas.mjs",
+    "proofs": "node scripts/proofs.mjs",
     "app": "node app/server.mjs",
     "demo": "node scripts/demo.mjs",
     "exp:consensus": "node scripts/experiments/consensus.mjs",

@@ -8,11 +8,11 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
-import { Wallet, NonceManager, encodeBytes32String, isHexString } from "ethers";
+import { Wallet, NonceManager, isHexString } from "ethers";
 import { ROOT, CONFIRMATIONS, getNet } from "../scripts/network/config.mjs";
 import { heads } from "../scripts/network/control.mjs";
 import { artifact, deployment, issuerKeystore, provider, registry } from "../lib/registry.mjs";
-import { buildTree } from "../lib/merkle.mjs";
+import { LABEL, batchProofs } from "../lib/proofs.mjs";
 
 const net = getNet(process.argv[2]);
 const info = deployment(net);
@@ -110,20 +110,17 @@ serve(3001, "issue.html", {
   "POST /api/issue": async ({ certHash }, req) => transact(auth(req), "issueCertificate", [hash(certHash)]),
   "POST /api/batch": async ({ label, hashes }, req) => {
     const s = auth(req);
-    if (!/^[A-Za-z0-9_-]{1,31}$/.test(label || "")) throw new Refus(400, "Identifiant de lot : 1 à 31 caractères (lettres sans accent, chiffres, - ou _).");
+    if (!LABEL.test(label || "")) throw new Refus(400, "Identifiant de lot : 1 à 31 caractères (lettres sans accent, chiffres, - ou _).");
     if (!Array.isArray(hashes) || !hashes.length || hashes.length > 5000) throw new Refus(400, "Entre 1 et 5000 diplômes par lot.");
     const hs = hashes.map(hash);
     if (new Set(hs).size !== hs.length) throw new Refus(400, "Deux fichiers identiques dans la promotion.");
-    const tree = buildTree(hs), batchId = encodeBytes32String(label);
-    const receipt = await transact(s, "issueBatch", [batchId, tree.root, hs.length]);
-    const proofs = hs.map((sha256, i) => ({
-      version: 1, batchId, batchLabel: label, sha256, proof: tree.proofs[i], merkleRoot: tree.root, contract: info.address, chainId: net.chainId,
-      convention: "feuille=keccak256(keccak256(sha256)) ; noeud=keccak256(min||max)",
-    }));
-    return { ...receipt, root: tree.root, proofs };
+    const { batchId, root, proofs } = batchProofs(label, hs, { address: info.address, chainId: net.chainId });
+    const receipt = await transact(s, "issueBatch", [batchId, root, hs.length]);
+    return { ...receipt, root, proofs };
   },
   "POST /api/revoke": async ({ certHash, reason, proof }, req) => {
     const s = auth(req), h = hash(certHash);
+    if (proof && !Array.isArray(proof.proof)) throw new Refus(400, "Le fichier de preuve est incomplet ou mal formé.");
     return proof ? transact(s, "revokeFromBatch", [hash(proof.batchId), h, proof.proof.map(hash), String(reason)])
       : transact(s, "revokeCertificate", [h, String(reason)]);
   },

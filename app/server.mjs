@@ -2,7 +2,7 @@
 //   3001 Délivrance (Université) - signe les transactions, protégé par mot de passe
 //   3002 Vérification (recruteur) - fichiers statiques uniquement ; le navigateur interroge
 //        directement le noeud Vérificateur par eth_call
-//   3003 Supervision - lecture seule de l'état des trois noeuds
+//   3003 Supervision - lecture seule de l'état des trois noeuds et du journal du registre
 // Usage : node app/server.mjs <pow|poa>
 import http from "node:http";
 import fs from "node:fs";
@@ -12,6 +12,7 @@ import { Wallet, NonceManager, isHexString } from "ethers";
 import { ROOT, CONFIRMATIONS, getNet } from "../scripts/network/config.mjs";
 import { heads } from "../scripts/network/control.mjs";
 import { artifact, deployment, issuerKeystore, provider, registry } from "../lib/registry.mjs";
+import { readJournal } from "../lib/journal.mjs";
 import { LABEL, batchProofs } from "../lib/proofs.mjs";
 
 const net = getNet(process.argv[2]);
@@ -126,7 +127,13 @@ serve(3001, "issue.html", {
   },
 });
 serve(3002, "verify.html", { "GET /api/config": config });
+// Lu sur le noeud du Ministère : le contrôle de l'émetteur ne doit pas dépendre du noeud de l'émetteur.
+const watcher = registry(net, provider(net, net.nodes[1]));
 serve(3003, "monitor.html", {
+  "GET /api/journal": async () => {
+    try { return { up: true, ...(await readJournal(watcher, info.transaction)) }; }
+    catch (e) { if (e.code !== "ECONNREFUSED") console.error(e.shortMessage || e.message); return { up: false }; }
+  },
   "GET /api/config": config,
   "GET /api/heads": async () => (await heads(net)).map((h, i) => ({ ...h, label: net.nodes[i].label, produces: net.nodes[i].produces })),
 });

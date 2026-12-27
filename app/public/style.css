@@ -20,5 +20,6 @@ code, .mono { font-family:Consolas,monospace; font-size:13px; overflow-wrap:anyw
 dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; margin:0; } dt { color:var(--soft); } dd { margin:0; overflow-wrap:anywhere; }
 table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--soft); font-weight:600; }
 .off { color:var(--ko); font-weight:600; }
+.alert td { background:#fbeceb; } .alert td:nth-child(3) { color:var(--ko); font-weight:600; }
 [hidden] { display:none !important; }
 #work { display:contents; }

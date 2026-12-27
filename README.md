@@ -57,7 +57,7 @@ npm run app poa
 
 - <http://localhost:3001> : délivrance (Université). Mot de passe de démonstration : `demo-insat-gl5`
 - <http://localhost:3002> : vérification (recruteur), par `eth_call` direct vers le noeud Vérificateur
-- <http://localhost:3003> : supervision des trois noeuds
+- <http://localhost:3003> : supervision des trois noeuds et journal du registre (émissions, révocations, rôles)
 
 Les 8 scénarios de validation, exécutés et vérifiés dans le navigateur :
 
@@ -98,6 +98,7 @@ Le rapport demande aussi Python avec matplotlib.
 contracts/            CertificateRegistry.sol
 test/                 tests Hardhat (les huit cas demandés sont numérotés [1] à [8] dans CertificateRegistry.test.mjs)
 lib/merkle.mjs        arbre et preuves de Merkle, partagés par le serveur et le navigateur
+lib/journal.mjs       journal des événements du contrat et alertes sur les rôles
 lib/proofs.mjs        fichiers de preuve JSON : création, reconstruction, contrôle
 network/              genesis et adresses déployées
 scripts/network/      configuration, démarrage, arrêt, état des noeuds
@@ -119,7 +120,7 @@ Les comptes viennent de la phrase publique `test test … junk`, pour que le gen
 
 Limites à connaître :
 
-- **Rôles.** Au déploiement, aucun compte ne cumule ADMIN et ISSUER. Le contrat n'interdit pas pour autant à l'ADMIN de s'attribuer ensuite le rôle ISSUER avec `grantRole` ; l'opération laisse une trace publique (événement `RoleGranted`).
+- **Rôles.** Au déploiement, aucun compte ne cumule ADMIN et ISSUER. Le contrat n'interdit pas pour autant à l'ADMIN de s'attribuer ensuite le rôle ISSUER avec `grantRole` ; l'opération laisse une trace publique (événement `RoleGranted`), que la supervision signale en alerte. L'alerte informe, elle n'empêche rien.
 - **Preuves de lot.** Le service ne conserve pas les fichiers JSON. Téléchargez-les dès l'émission et gardez les PDF sous leur nom d'origine : `scripts/proofs.mjs` peut alors les reconstruire (voir « Preuves perdues »). Sans les PDF, elles sont définitivement perdues.
 
 Différences volontaires avec le TP 2 : `admin` et `personal` ne sont pas exposés en HTTP, et `static-nodes.json` est remplacé par `admin.addPeer`, car Geth 1.11 ignore ce fichier.

@@ -104,4 +104,9 @@ docs/                 note bibliographique, STRIDE, rapport
 
 Les comptes viennent de la phrase publique `test test … junk`, pour que le genesis soit reproductible. **Ces clés sont connues de tous : ne les utilisez jamais hors de ce TP.** Les variables `MNEMONIC` et `KEYSTORE_PASSWORD` permettent d'en choisir d'autres avant `npm run setup`.
 
+Limites à connaître :
+
+- **Rôles.** Au déploiement, aucun compte ne cumule ADMIN et ISSUER. Le contrat n'interdit pas pour autant à l'ADMIN de s'attribuer ensuite le rôle ISSUER avec `grantRole` ; l'opération laisse une trace publique (événement `RoleGranted`).
+- **Preuves de lot.** Le service ne conserve pas les fichiers JSON. Téléchargez-les dès l'émission et gardez les PDF dans le même ordre : l'arbre, donc les preuves, peut être recalculé à partir d'eux avec `lib/merkle.mjs`.
+
 Différences volontaires avec le TP 2 : `admin` et `personal` ne sont pas exposés en HTTP, et `static-nodes.json` est remplacé par `admin.addPeer`, car Geth 1.11 ignore ce fichier.
